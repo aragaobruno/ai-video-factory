@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  font-family: 'Outfit', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  
+  /* Color Palette - HSL Tailored Dark Theme */
+  --bg-primary: #0a0a0c;
+  --bg-secondary: #121216;
+  --bg-tertiary: #191922;
+  
+  --glass-bg: rgba(18, 18, 22, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.03);
+  
+  --primary: 260, 85%, 65%;      /* Purple */
+  --secondary: 190, 90%, 50%;    /* Cyan */
+  --accent: 330, 90%, 60%;       /* Pink/Magenta */
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --status-pending: #f59e0b;     /* Orange */
+  --status-running: #3b82f6;     /* Blue */
+  --status-completed: #10b981;   /* Green */
+  --status-failed: #ef4444;      /* Red */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(var(--primary), 0.5);
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-interactive {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-interactive:hover {
+  border-color: hsla(var(--primary), 0.4);
+  background: rgba(18, 18, 22, 0.85);
+  box-shadow: 0 12px 40px 0 rgba(139, 92, 246, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Neon Glows */
+.glow-primary {
+  position: relative;
+}
+.glow-primary::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, hsla(var(--primary), 0.5), hsla(var(--secondary), 0.5));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.glow-primary:hover::after {
+  opacity: 1;
+}
+
+/* Typography Helpers */
+.title-gradient {
+  background: linear-gradient(135deg, #f8fafc 10%, hsla(var(--secondary), 1) 70%, hsla(var(--primary), 1) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.title-neon {
+  text-shadow: 0 0 10px hsla(var(--secondary), 0.4), 0 0 40px hsla(var(--primary), 0.2);
+}
+
+/* Code / Terminal Font */
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+
+/* Status Indicators */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.status-pending-text { color: var(--status-pending); }
+.status-running-text { color: var(--status-running); }
+.status-completed-text { color: var(--status-completed); }
+.status-failed-text { color: var(--status-failed); }
+
+.status-pending-bg { background-color: var(--status-pending); color: var(--bg-primary); }
+.status-running-bg { background-color: var(--status-running); color: #fff; }
+.status-completed-bg { background-color: var(--status-completed); color: var(--bg-primary); }
+.status-failed-bg { background-color: var(--status-failed); color: #fff; }
+
+/* Micro-animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    box-shadow: 0 0 10px hsla(var(--primary), 0.2);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 25px hsla(var(--primary), 0.6);
+  }
+}
+
+.anim-pulse-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.anim-spin-slow {
+  animation: spin-slow 12s infinite linear;
+}
